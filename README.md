@@ -1,0 +1,26 @@
+# Ahmed Family Winter Retreat
+
+A fully static site: no backend, no build step. Open `index.html` directly or upload the folder to any static host.
+
+## Editing the plan
+
+All content lives in `data/`. You never need to touch `js/` or `css/` to change the plan.
+
+| File | What it controls |
+| --- | --- |
+| `data/itinerary.js` | Daily cards, activities, main family activities, conversation starters |
+| `data/meals.js` | Daily meal cards, photos, cooking lead and cleanup assignments (`"TBD"` until confirmed) |
+| `data/groceries.js` | Grocery checklist groups, items and quantities |
+
+Each file starts with a comment listing the fields. Keep the commas and quotes intact.
+
+Grocery checkmarks are saved in the browser's localStorage on each device, keyed by item `id`.
+Changing an item's `id` resets that item's checkmark.
+
+## Layout
+
+- `index.html`: page shell, header illustration and the Trip tab
+- `css/styles.css`: styles
+- `js/icons.js`: activity icons (names you can use in `itinerary.js`)
+- `js/app.js`: renders the data files
+- `images/food/`: food and lodge photos, all from Unsplash
