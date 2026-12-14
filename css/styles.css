@@ -27,8 +27,28 @@ a { color: #245b46; }
 .lead { margin: 0 0 22px; color: var(--muted); }
 
 header { padding: 48px 24px 30px; max-width: 960px; margin: auto; }
+/* Parisian tagline: Bodoni Moda italic (self-hosted, OFL — fonts/OFL-BodoniModa.txt), Didot as fallback. */
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/bodoni-moda-italic-latin.woff2) format('woff2');
+}
 /* About a third of the h1 size, never below 18px on small phones. */
-.tagline { font-size: clamp(18px, 2.4vw, 23px); line-height: 1.4; margin: 0 0 18px; }
+.tagline { font-family: 'Bodoni Moda', Didot, 'Bodoni 72', Georgia, serif; font-style: italic; font-size: clamp(20px, 2.6vw, 25px); line-height: 1.35; letter-spacing: .2px; margin: 0 0 18px; }
+/* Blessing under the header image. "Ameen" is 2× the caption size, in Aref Ruqaa
+   (Latin letters drawn in the Ruqʿah calligraphic style; OFL — fonts/OFL-ArefRuqaa.txt). */
+@font-face {
+  font-family: 'Aref Ruqaa';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/aref-ruqaa-latin.woff2) format('woff2');
+}
+.blessing { text-align: center; margin: 14px auto 0; max-width: 760px; }
+.blessing small { display: block; line-height: 1.8; }
+.ameen { display: block; font-family: 'Aref Ruqaa', Georgia, serif; font-size: 22px; line-height: 1.3; color: var(--pine); margin-top: 4px; }
 .scene { width: 100%; height: auto; border-radius: var(--radius); display: block; }
 
 nav { position: sticky; top: 0; background: #f5f2e9f5; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: flex; justify-content: center; gap: 8px; padding: 12px; z-index: 5; border-bottom: 1px solid #d8d9cc; }
