@@ -94,14 +94,15 @@
       }).join('');
       var main = '';
       if (d.main) {
+        var list = d.main.list || d.main.prompts || [];
         main = '<div class="main-activity">' +
           '<div class="main-head">' + icon(d.main.icon, 'icon-lg') +
           '<div><div class="eyebrow">Main family activity' + (d.main.when ? ' · ' + esc(d.main.when) : '') + '</div>' +
           '<h4>' + title(d.main.title) + '</h4></div></div>' +
           (d.main.description ? '<p>' + esc(d.main.description) + '</p>' : '') +
-          (d.main.prompts && d.main.prompts.length
-            ? '<details><summary>Conversation starters</summary><ul>' +
-              d.main.prompts.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></details>'
+          (list.length
+            ? '<div class="main-list"><div class="main-list-title">' + esc(d.main.listTitle || 'Conversation starters') + '</div><ul>' +
+              list.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></div>'
             : '') +
           '</div>';
       } else if (d.anchor) {

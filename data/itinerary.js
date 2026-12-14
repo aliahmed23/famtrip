@@ -15,7 +15,8 @@
  *                 time      Only for confirmed times (leave out otherwise)
  *                 optional  true to show an "optional" tag
  *   main      The highlighted family activity (or null). Fields:
- *                 title, icon, when, description, prompts (optional list)
+ *                 title, icon, when, description
+ *                 listTitle + list   optional titled list (games, questions...)
  */
 window.ITINERARY = {
   intro: "Loose days, one anchor each. Nothing is timed except the drive north.",
@@ -76,19 +77,21 @@ window.ITINERARY = {
       activities: [
         { icon: "coffee", text: "Slow breakfast" },
         { icon: "book", text: "Reading, journaling and independent time" },
-        { icon: "compass", text: "Outdoor adventure", optional: true }
+        { icon: "compass", text: "Outdoor adventure" }
       ],
       main: {
         title: "Family Intention Setting & 2027 Visioning",
         icon: "sparkle",
         when: "Evening",
         description: "Share reflections on 2026 and hopes for 2027, as a family and individually.",
-        prompts: [
-          "What was meaningful this year?",
-          "What are we learning?",
-          "What do we want more of next year?",
-          "How can we support each other?",
-          "What family stories should we preserve?"
+        listTitle: "Questions for reflection",
+        list: [
+          "3 words to describe the year",
+          "High point of the year",
+          "Low point of the year",
+          "High point of each month",
+          "The story of your year",
+          "What did you leave on the table this year?"
         ]
       }
     },
@@ -107,7 +110,15 @@ window.ITINERARY = {
         title: "Family Game Night",
         icon: "dice",
         when: "Evening",
-        description: "Board games, cards and brownies with ice cream after the final dinner."
+        description: "Games after the final dinner, with brownies and ice cream.",
+        listTitle: "Games",
+        list: [
+          "Charades",
+          "Monopoly Deal",
+          "Codenames",
+          "Cards Against Humanity",
+          "Card games"
+        ]
       }
     },
     {
