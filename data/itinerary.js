@@ -11,7 +11,7 @@
  *                 text      What happens
  *                 icon      One of: home, car, bolt, utensils, mountain, ski,
  *                           cabin, cart, film, book, compass, leaf, sparkle,
- *                           dice, suitcase, sun, moon, snow, coffee
+ *                           dice, suitcase, sun, sunset, moon, snow, coffee
  *                 time      Only for confirmed times (leave out otherwise)
  *                 optional  true to show an "optional" tag
  *   main      The highlighted family activity (or null). Fields:
@@ -84,7 +84,7 @@ window.ITINERARY = {
       activities: [
         { icon: "coffee", text: "Slow breakfast" },
         { icon: "book", text: "Reading, journaling and independent time" },
-        { icon: "compass", text: "Outdoor adventure" }
+        { icon: "sunset", text: "Outdoor adventure, then watch the sunset together (around 5 PM)" }
       ],
       main: {
         title: "Family Intention Setting & 2027 Visioning",
