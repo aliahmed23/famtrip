@@ -239,6 +239,38 @@
   });
 
   if (window.RouteSchematic && window.ROUTE) window.RouteSchematic(document.getElementById('route'), window.ROUTE);
+  /* ---------- Header countdown (days, hours, minutes; no seconds) ---------- */
+  function startCountdown() {
+    var cfg = window.ITINERARY && window.ITINERARY.countdown;
+    var box = document.getElementById('countdown');
+    if (!cfg || !box) return;
+    var departs = new Date(cfg.departs).getTime();
+    var timeEl = document.getElementById('countdown-time'), labelEl = document.getElementById('countdown-label');
+    function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+    function tick() {
+      var now = Date.now();
+      if (isNaN(departs) || now >= departs) { box.hidden = true; return false; }
+      box.hidden = false;
+      var mins = Math.floor((departs - now) / 60000);
+      var d = Math.floor(mins / 1440), h = Math.floor(mins % 1440 / 60), m = mins % 60;
+      var parts = (d ? [[d, 'd']] : []).concat([[h, 'h'], [m, 'm']]);
+      timeEl.innerHTML = parts.map(function (p) { return '<span class="num">' + p[0] + '</span><span class="unit">' + p[1] + '</span>'; }).join('');
+      labelEl.textContent = cfg.label || '';
+      box.setAttribute('role', 'timer');
+      box.setAttribute('aria-label', (d ? plural(d, 'day') + ', ' : '') + plural(h, 'hour') + ', ' + plural(m, 'minute') + ' ' + (cfg.label || ''));
+      return true;
+    }
+    var timer;
+    function schedule() {              // re-run at the start of each minute
+      clearTimeout(timer);
+      if (tick()) timer = setTimeout(schedule, 60000 - Date.now() % 60000 + 50);
+    }
+    // Phones pause timers in the background; refresh when the page is shown again.
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) schedule(); });
+    schedule();
+  }
+
+  startCountdown();
   renderEvenings();
   renderItinerary();
   renderMeals();

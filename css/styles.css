@@ -27,6 +27,18 @@ a { color: #245b46; }
 .lead { margin: 0 0 22px; color: var(--muted); }
 
 header { padding: 48px 24px 30px; max-width: 960px; margin: auto; }
+/* Countdown: top-right, about 85% of the h1 size. Own row on phones, beside the title on wider screens. */
+header { position: relative; }
+.countdown { text-align: right; margin: -16px 0 10px; }
+.countdown[hidden] { display: none; }
+.countdown-time { font-family: Georgia, serif; font-weight: 700; font-size: clamp(32px, 6vw, 58px); line-height: 1.05; color: var(--ink); white-space: nowrap; }
+.countdown-time .num { color: #b8733f; } /* muted orange, like the A-frame's wood */
+.countdown-time .unit { font-size: .5em; font-weight: 700; color: var(--moss); margin: 0 .3em 0 .06em; }
+.countdown-time .unit:last-child { margin-right: 0; }
+.countdown-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; color: var(--muted); margin-top: 4px; }
+@media (min-width: 720px) {
+  .countdown { position: absolute; top: 72px; right: 24px; margin: 0; }
+}
 /* Parisian tagline: Bodoni Moda italic (self-hosted, OFL — fonts/OFL-BodoniModa.txt), Didot as fallback. */
 @font-face {
   font-family: 'Bodoni Moda';

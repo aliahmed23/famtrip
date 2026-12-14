@@ -20,6 +20,13 @@
  */
 window.ITINERARY = {
   intro: "Loose days, one anchor each. Nothing is timed except the drive north.",
+  // Header countdown. Times include the Michigan UTC offset (-05:00 in winter),
+  // so the countdown is right on any device in any time zone.
+  // The countdown hides itself once departure time arrives.
+  countdown: {
+    departs: "2026-12-25T10:00:00-05:00",   // leave Rochester Hills
+    label: "until we leave"
+  },
   days: [
     {
       date: "2026-12-25",
