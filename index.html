@@ -35,17 +35,10 @@
       <article class="card"><div class="date">DEC 25–27 · 2 NIGHTS</div><h3>Crystal Mountain</h3><p>Skiing, snowy trails and resort time.</p><a href="https://www.crystalmountain.com/">Resort website ↗</a></article>
       <article class="card"><div class="date">DEC 27–30 · 3 NIGHTS</div><h3>Northport A-frame</h3><p>Lake Michigan, quiet mornings and family time.</p><a href="https://www.airbnb.com/rooms/1754362717918371542">Airbnb listing &amp; photos ↗</a></article>
     </div>
-    <article class="card">
-      <h2>⚡ Road trip &amp; charging</h2>
-      <svg viewBox="0 0 340 300" class="scene" role="img" aria-label="Schematic route from Rochester Hills to Cadillac, Crystal Mountain, Traverse City and Northport"><rect width="340" height="300" fill="#e6ece3"/><path d="M0 0H125L100 65 125 120 70 180 0 190Z" fill="#b5d1d5"/><path d="M285 265L190 180 120 135 160 85 120 35" stroke="#416b52" stroke-width="4" stroke-dasharray="6 5" fill="none"/><g fill="#416b52" stroke="white" stroke-width="2"><circle cx="285" cy="265" r="7"/><circle cx="190" cy="180" r="7"/><circle cx="120" cy="135" r="7"/><circle cx="160" cy="85" r="7"/><circle cx="120" cy="35" r="7"/></g><g font-size="12" fill="#243b32" font-family="system-ui"><text x="180" y="286">Rochester Hills</text><text x="202" y="184">Cadillac ⚡</text><text x="132" y="139">Crystal Mountain</text><text x="172" y="89">Traverse City ⚡</text><text x="132" y="39">Northport</text></g></svg>
-      <small class="muted">Route schematic · not to scale</small>
-      <p><a class="button" href="https://www.google.com/maps/dir/Rochester+Hills,+MI/Tesla+Supercharger+Cadillac,+MI/Crystal+Mountain,+Thompsonville,+MI/Tesla+Supercharger+Traverse+City,+MI/Tesla+Destination+Charger+Northport,+MI/">Open route in Google Maps ↗</a></p>
-      <div class="stop"><b>Dec 25 · Cadillac Supercharger</b><br>150 kW · lunch and recharge. About 40 min from the resort. Pack lunch in case of holiday closures.</div>
-      <div class="stop"><b>Dec 25–27 · Crystal Mountain</b><br>Destination charging in Lot F; charge during the stay if available.</div>
-      <div class="stop"><b>Dec 27 · Traverse City Supercharger</b><br>150 kW · recharge and shop for groceries at Meijer.</div>
-      <div class="stop"><b>Dec 27–30 · Northport</b><br>Slower downtown Tesla destination charging; backup Level 2 at Leelanau State Park (bring J1772 adapter).</div>
-      <div class="stop"><b>Dec 30 · Return home</b><br>Recharge in Traverse City; Cadillac if needed.</div>
-      <p class="muted">Check live charger status in Tesla navigation. Speeds, access, holiday hours and free charging are not freshly verified. Winter range varies.</p>
+    <article class="card route-card">
+      <h2>Road trip &amp; charging</h2>
+      <p class="lead">Our route north, drawn to scale by driving distance.</p>
+      <div id="route"></div>
     </article>
   </section>
 
@@ -93,8 +86,10 @@
 <script src="data/itinerary.js"></script>
 <script src="data/meals.js"></script>
 <script src="data/groceries.js"></script>
+<script src="data/route.js"></script>
 <!-- UI -->
 <script src="js/icons.js"></script>
+<script src="js/route-schematic.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

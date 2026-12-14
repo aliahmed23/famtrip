@@ -237,6 +237,7 @@
     flash('List reset');
   });
 
+  if (window.RouteSchematic && window.ROUTE) window.RouteSchematic(document.getElementById('route'), window.ROUTE);
   renderEvenings();
   renderItinerary();
   renderMeals();
