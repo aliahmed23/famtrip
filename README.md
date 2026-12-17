@@ -12,6 +12,7 @@ All content lives in `data/`. You never need to touch `js/` or `css/` to change 
 | `data/meals.js` | Daily meal cards, photos, cooking lead and cleanup assignments (`"TBD"` until confirmed) |
 | `data/groceries.js` | Grocery checklist groups, items and quantities |
 | `data/route.js` | Road-trip schematic on The Trip tab: stops, miles, drive times, charging, notes |
+| `data/places.js` | Coordinates for sun times, and which place the header's live sun panel shows |
 
 Each file starts with a comment listing the fields. Keep the commas and quotes intact.
 
@@ -23,6 +24,7 @@ Changing an item's `id` resets that item's checkmark.
 - `index.html`: page shell, header illustration and the Trip tab
 - `css/styles.css`: styles
 - `js/route-schematic.js`: reusable `RouteSchematic(element, data)` component (distance-scaled route diagram)
+- `js/sun.js`: sunrise / highest sun / sunset calculator (NOAA formulas, no internet needed)
 - `js/icons.js`: activity icons (names you can use in `itinerary.js`)
 - `js/app.js`: renders the data files
 - `images/food/`: food and lodge photos, all from Unsplash

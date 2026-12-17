@@ -7,6 +7,8 @@
  *   theme     Short line under the title
  *   stay      Where we sleep that night (or null)
  *   anchor    Optional low-key focus for days without a main activity
+ *   sun       Places (ids from data/places.js) to show sunrise / highest sun /
+ *             sunset for, in the order we're there that day
  *   activities  Loose, in-order list. Fields:
  *                 text      What happens
  *                 icon      One of: home, car, bolt, utensils, mountain, ski,
@@ -30,6 +32,7 @@ window.ITINERARY = {
   days: [
     {
       date: "2026-12-25",
+      sun: ["rochester-hills", "crystal-mountain"],
       title: "Christmas at Crystal Mountain",
       theme: "Drive north and settle in at the resort",
       stay: "Crystal Mountain",
@@ -45,6 +48,7 @@ window.ITINERARY = {
     },
     {
       date: "2026-12-26",
+      sun: ["crystal-mountain"],
       title: "Mountain Adventure",
       theme: "A full day on the mountain",
       stay: "Crystal Mountain",
@@ -58,6 +62,7 @@ window.ITINERARY = {
     },
     {
       date: "2026-12-27",
+      sun: ["crystal-mountain", "northport"],
       title: "Settle In",
       theme: "From slopes to shoreline",
       stay: "Northport A-frame",
@@ -78,6 +83,7 @@ window.ITINERARY = {
     },
     {
       date: "2026-12-28",
+      sun: ["northport"],
       title: "Vision & Intention",
       theme: "Slow down, reflect and look ahead",
       stay: "Northport A-frame",
@@ -104,6 +110,7 @@ window.ITINERARY = {
     },
     {
       date: "2026-12-29",
+      sun: ["northport"],
       title: "Play & Connection",
       theme: "Explore, unwind and celebrate",
       stay: "Northport A-frame",
@@ -130,6 +137,7 @@ window.ITINERARY = {
     },
     {
       date: "2026-12-30",
+      sun: ["northport", "rochester-hills"],
       title: "Homeward Bound",
       theme: "Pack up and head home",
       stay: null,

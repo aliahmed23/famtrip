@@ -81,6 +81,67 @@
     }).join('');
   }
 
+  /* ---------- Sun times ---------- */
+  var SUN_TZ = (window.PLACES && window.PLACES.timeZone) || 'America/Detroit';
+  function place(id) { return window.PLACES && window.PLACES.places[id]; }
+  function sunFor(id, ymd) { var pl = place(id); return pl && window.SunTimes ? window.SunTimes.compute(ymd, pl.lat, pl.lon) : null; }
+  function hm(date) { return window.SunTimes.format(date, SUN_TZ); }
+  function sunBlock(d) {
+    var rows = (d.sun || []).map(function (id) {
+      var pl = place(id), t = sunFor(id, d.date);
+      if (!t) return '';
+      return '<div class="sun-place"><div class="sun-name">' + esc(pl.name) + '</div><dl class="sun-grid">' +
+        '<div>' + icon('sunrise') + '<dt>Sunrise</dt><dd>' + hm(t.sunrise) + '</dd></div>' +
+        '<div>' + icon('sun') + '<dt>Highest</dt><dd>' + hm(t.noon) + '</dd></div>' +
+        '<div>' + icon('sunset') + '<dt>Sunset</dt><dd>' + hm(t.sunset) + '</dd></div>' +
+        '</dl></div>';
+    }).join('');
+    return rows ? '<div class="sun-times">' + rows + '</div>' : '';
+  }
+
+  /* Run fn now and at the start of every minute; stop when it returns false. */
+  function everyMinute(fn) {
+    var timer;
+    function run() {
+      clearTimeout(timer);
+      if (fn() !== false) timer = setTimeout(run, 60000 - Date.now() % 60000 + 50);
+    }
+    // Phones pause timers in the background; refresh when the page is shown again.
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) run(); });
+    run();
+  }
+
+  /* Header: the sun right now at one place (Northport by default). */
+  function startSunNow() {
+    var box = document.getElementById('sun-now');
+    var id = window.PLACES && window.PLACES.headerSun, pl = place(id);
+    if (!box || !pl || !window.SunTimes) return;
+    function dur(ms) {
+      var m = Math.max(0, Math.round(ms / 60000)), h = Math.floor(m / 60);
+      return h ? h + 'h ' + (m % 60) + 'm' : (m % 60) + 'm';
+    }
+    everyMinute(function () {
+      var now = Date.now(), ymd = window.SunTimes.todayIn(SUN_TZ, new Date(now)), t = sunFor(id, ymd);
+      var status, f; // f: 0..1 across the daytime arc, or null at night
+      if (now < t.sunrise) { status = 'Before sunrise · rises in ' + dur(t.sunrise - now); f = null; }
+      else if (now < t.sunset) { status = 'Sun up · sets in ' + dur(t.sunset - now); f = (now - t.sunrise) / (t.sunset - t.sunrise); }
+      else { status = 'After sunset · rises ' + hm(sunFor(id, window.SunTimes.addDays(ymd, 1)).sunrise); f = null; }
+      // Mini sun arc: horizon line, dashed path, sun dot (below the horizon at night).
+      var x = f === null ? (now < t.sunrise ? 6 : 50) : 28 - 22 * Math.cos(Math.PI * f);
+      var y = f === null ? 25 : 22 - 17 * Math.sin(Math.PI * f);
+      box.querySelector('.sun-arc').innerHTML =
+        '<path d="M6 22A22 17 0 0 1 50 22" fill="none" stroke="#a9b5ab" stroke-width="1.2" stroke-dasharray="2 3"/>' +
+        '<path d="M2 22H54" stroke="#65746a" stroke-width="1.2"/>' +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.5" fill="#b8733f"' + (f === null ? ' opacity=".35"' : '') + '/>';
+      box.querySelector('.sun-now-status').textContent = status;
+      box.querySelector('.sun-now-times').innerHTML =
+        '<span>' + icon('sunrise') + hm(t.sunrise) + '</span><span>' + icon('sun') + hm(t.noon) + '</span><span>' + icon('sunset') + hm(t.sunset) + '</span>';
+      box.querySelector('.sun-now-label').textContent = pl.name + ' now';
+      box.setAttribute('aria-label', pl.name + ' now: ' + status + '. Sunrise ' + hm(t.sunrise) + ', sun highest ' + hm(t.noon) + ', sunset ' + hm(t.sunset) + '.');
+      box.hidden = false;
+    });
+  }
+
   /* ---------- Itinerary ---------- */
   function renderItinerary() {
     var data = window.ITINERARY;
@@ -115,6 +176,7 @@
         '<p class="theme">' + esc(d.theme) + '</p>' +
         '<ol class="activities">' + acts + '</ol>' +
         main +
+        sunBlock(d) +
         (d.stay ? '<p class="stay">' + icon('pin') + 'Tonight: ' + esc(d.stay) + '</p>' : '') +
         '</div></article>';
     }).join('');
@@ -260,17 +322,11 @@
       box.setAttribute('aria-label', (d ? plural(d, 'day') + ', ' : '') + plural(h, 'hour') + ', ' + plural(m, 'minute') + ' ' + (cfg.label || ''));
       return true;
     }
-    var timer;
-    function schedule() {              // re-run at the start of each minute
-      clearTimeout(timer);
-      if (tick()) timer = setTimeout(schedule, 60000 - Date.now() % 60000 + 50);
-    }
-    // Phones pause timers in the background; refresh when the page is shown again.
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) schedule(); });
-    schedule();
+    everyMinute(tick);
   }
 
   startCountdown();
+  startSunNow();
   renderEvenings();
   renderItinerary();
   renderMeals();
