@@ -28,4 +28,5 @@ Changing an item's `id` resets that item's checkmark.
 - `js/snow.js`: snowfall over the header (off for visitors who prefer reduced motion)
 - `js/icons.js`: activity icons (names you can use in `itinerary.js`)
 - `js/app.js`: renders the data files
+- `images/share-card.jpg`: thumbnail shown when the link is shared (tags are at the top of `index.html`)
 - `images/food/`: food and lodge photos, all from Unsplash
