@@ -25,6 +25,7 @@ Changing an item's `id` resets that item's checkmark.
 - `css/styles.css`: styles
 - `js/route-schematic.js`: reusable `RouteSchematic(element, data)` component (distance-scaled route diagram)
 - `js/sun.js`: sunrise / highest sun / sunset calculator (NOAA formulas, no internet needed)
+- `js/snow.js`: snowfall over the header (off for visitors who prefer reduced motion)
 - `js/icons.js`: activity icons (names you can use in `itinerary.js`)
 - `js/app.js`: renders the data files
 - `images/food/`: food and lodge photos, all from Unsplash
